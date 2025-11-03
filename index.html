@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stopwatch-container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .display {
+            font-size: 72px;
+            font-weight: bold;
+            color: #2a5298;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .start-btn {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .start-btn:hover {
+            background-color: #27ae60;
+        }
+
+        .stop-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .stop-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .reset-btn {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background-color: #2980b9;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .info {
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="stopwatch-container">
+        <h1>Stopwatch</h1>
+        <div class="display" id="display">00</div>
+        <div class="button-container">
+            <button class="start-btn" id="startBtn" onclick="startStopwatch()">Start</button>
+            <button class="stop-btn" id="stopBtn" onclick="stopStopwatch()">Stop</button>
+            <button class="reset-btn" id="resetBtn" onclick="resetStopwatch()">Reset</button>
+        </div>
+        <div class="info">
+            <p>Timer counts in 3-second intervals up to 30 seconds</p>
+        </div>
+    </div>
+
+    <script>
+        
+        let currentTime = 0;  
+        let intervalId = null;  
+        let isRunning = false;  
+
+        
+        const display = document.getElementById('display');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        
+        function updateDisplay() {
+            display.textContent = currentTime.toString().padStart(2, '0');
+        }
+
+        
+        function startStopwatch() {
+            
+            if (isRunning || currentTime >= 30) {
+                return;
+            }
+
+            isRunning = true;
+            startBtn.disabled = true;
+
+        
+            intervalId = setInterval(function() {
+                currentTime += 3;
+                updateDisplay();
+
+                
+                if (currentTime >= 30) {
+                    stopStopwatch();
+                }
+            }, 3000);  
+        }
+
+        
+        function stopStopwatch() {
+            if (!isRunning) {
+                return;
+            }
+
+            isRunning = false;
+            startBtn.disabled = false;
+
+            
+            if (intervalId !== null) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+        }
+
+        
+        function resetStopwatch() {
+            
+            if (isRunning) {
+                stopStopwatch();
+            }
+
+            
+            currentTime = 0;
+            updateDisplay();
+            startBtn.disabled = false;
+        }
+
+        
+        updateDisplay();
+    </script>
+</body>
+</html>
